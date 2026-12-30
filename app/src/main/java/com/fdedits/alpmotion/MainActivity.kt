@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 
@@ -75,7 +76,21 @@ private fun AlpMotionApp() {
     val player = remember { ExoPlayer.Builder(context).build() }
 
     DisposableEffect(player) {
+        val playbackListener = object : Player.Listener {
+            override fun onIsPlayingChanged(isPlayingNow: Boolean) {
+                isPlaying = isPlayingNow
+            }
+
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED || playbackState == Player.STATE_IDLE) {
+                    isPlaying = false
+                }
+            }
+        }
+        player.addListener(playbackListener)
+
         onDispose {
+            player.removeListener(playbackListener)
             player.release()
         }
     }
@@ -173,10 +188,8 @@ private fun AlpMotionApp() {
                             if (selectedVideo != null) {
                                 if (player.isPlaying) {
                                     player.pause()
-                                    isPlaying = false
                                 } else {
                                     player.play()
-                                    isPlaying = true
                                 }
                             }
                         },
