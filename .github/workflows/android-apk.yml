@@ -8,10 +8,15 @@ on:
 permissions:
   contents: read
 
+# Keep only the newest ALP-MOTION build active for this workflow.
+concurrency:
+  group: alp-motion-android-apk
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build debug APK
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out source
         uses: actions/checkout@v6
