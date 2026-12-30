@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: alp-motion-apk-\${{ github.ref }}
+  group: alp-motion-apk
   cancel-in-progress: true
 
 jobs:
@@ -62,5 +62,5 @@ jobs:
         run: |
           echo "## ALP-MOTION APK build succeeded" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "Open the run's **Artifacts** section and download **ALP-MOTION-APK**." >> "$GITHUB_STEP_SUMMARY"
+          echo "Open the run's Artifacts section and download ALP-MOTION-APK." >> "$GITHUB_STEP_SUMMARY"
           echo "Run URL: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
